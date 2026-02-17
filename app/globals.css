@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #2c2218;
+  --ink2: #5a4e3a;
+  --ivory: #faf5ec;
+  --parchment: #f2ead8;
+  --dust: #d8cbb5;
+  --muted: #8a7a62;
+  --faint: #c4b49a;
+  --terracotta: #b85c38;
+  --rust: #8f3e20;
+  --sand: #d4956a;
+  --sand-light: #f0dcc8;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ivory: var(--ivory);
+  --color-parchment: var(--parchment);
+  --color-dust: var(--dust);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-terracotta: var(--terracotta);
+  --color-rust: var(--rust);
+  --color-sand: var(--sand);
+  --color-sand-light: var(--sand-light);
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+@keyframes warm-flash {
+  0% { background-color: var(--sand-light); }
+  100% { background-color: transparent; }
+}
+
+.animate-warm-flash {
+  animation: warm-flash 1s ease-out;
+}
