@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  const supabase = getSupabaseAdmin();
 
   const { data, error } = await supabase
     .from("quotes")
@@ -25,6 +26,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  const supabase = getSupabaseAdmin();
   const body = await request.json();
 
   const { data, error } = await supabase
@@ -46,6 +48,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  const supabase = getSupabaseAdmin();
 
   const { error } = await supabase.from("quotes").delete().eq("id", id);
 

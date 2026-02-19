@@ -1,0 +1,30 @@
+<svg width="60" height="60" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="512" x2="512" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6e2006"/>
+      <stop offset="55%" stop-color="#b84a18"/>
+      <stop offset="100%" stop-color="#d4641e"/>
+    </linearGradient>
+    <linearGradient id="b3" x1="88" y1="406" x2="428" y2="406" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c8a86a"/>
+      <stop offset="100%" stop-color="#e0c48c"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="100" y1="332" x2="412" y2="332" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dcc090"/>
+      <stop offset="100%" stop-color="#f0d8aa"/>
+    </linearGradient>
+    <linearGradient id="b1" x1="112" y1="250" x2="408" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fdf6ec"/>
+      <stop offset="100%" stop-color="#faf0dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+  <rect x="80" y="372" width="356" height="62" rx="8" fill="url(#b3)"/>
+  <rect x="80" y="372" width="28" height="62" rx="6" fill="#96340a"/>
+  <rect x="96" y="298" width="324" height="62" rx="8" fill="url(#b2)"/>
+  <rect x="96" y="298" width="28" height="62" rx="6" fill="#b84a18"/>
+  <rect x="112" y="148" width="296" height="138" rx="10" fill="url(#b1)"/>
+  <rect x="112" y="148" width="30" height="138" rx="7" fill="#c85c1c"/>
+  <rect x="308" y="148" width="14" height="70" rx="3" fill="#c85c1c" opacity="0.75"/>
+  <path d="M308 218 L315 235 L322 218 Z" fill="#c85c1c" opacity="0.75"/>
+</svg>

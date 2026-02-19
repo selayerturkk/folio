@@ -2,32 +2,50 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { createSupabaseBrowser } from "@/lib/supabase-browser";
 
-export default function PasswordGate() {
+export default function AuthForm() {
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [shaking, setShaking] = useState(false);
   const router = useRouter();
+  const supabase = createSupabaseBrowser();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(false);
+    setError(null);
 
-    const res = await fetch("/api/auth", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-
-    if (res.ok) {
-      router.push("/library");
+    if (isSignUp) {
+      const { error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+      if (signUpError) {
+        setError(signUpError.message);
+        setShaking(true);
+        setTimeout(() => setShaking(false), 400);
+      } else {
+        // Auto sign-in after signup (Supabase does this by default if email confirm is off)
+        router.push("/library");
+        router.refresh();
+      }
     } else {
-      setError(true);
-      setShaking(true);
-      setTimeout(() => setShaking(false), 400);
-      setPassword("");
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (signInError) {
+        setError("That\u2019s not it. Check your email and password.");
+        setShaking(true);
+        setTimeout(() => setShaking(false), 400);
+      } else {
+        router.push("/library");
+        router.refresh();
+      }
     }
     setLoading(false);
   };
@@ -76,12 +94,32 @@ export default function PasswordGate() {
           Collect. Preserve. Revisit.
         </p>
 
+        {/* Email input */}
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Your email…"
+          className="w-full mb-4 outline-none"
+          style={{
+            background: "transparent",
+            border: "none",
+            borderBottom: "1.5px solid var(--dust)",
+            padding: "0.75rem 0",
+            fontFamily: "var(--font-source-serif), 'Source Serif 4', Georgia, serif",
+            fontStyle: "italic",
+            fontSize: "1rem",
+            color: "var(--ink)",
+            textAlign: "center",
+          }}
+        />
+
         {/* Password input */}
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter your password…"
+          placeholder="Password…"
           className="w-full mb-4 outline-none"
           style={{
             background: "transparent",
@@ -105,14 +143,14 @@ export default function PasswordGate() {
               fontStyle: "italic",
             }}
           >
-            That&apos;s not it.
+            {error}
           </p>
         )}
 
         {/* Submit */}
         <button
           type="submit"
-          disabled={loading || !password}
+          disabled={loading || !email || !password}
           className="w-full cursor-pointer transition-all duration-200"
           style={{
             backgroundColor: "var(--ink)",
@@ -122,7 +160,7 @@ export default function PasswordGate() {
             fontFamily: "var(--font-source-serif), 'Source Serif 4', Georgia, serif",
             fontSize: "0.9rem",
             borderRadius: "4px",
-            opacity: loading || !password ? 0.6 : 1,
+            opacity: loading || !email || !password ? 0.6 : 1,
           }}
           onMouseEnter={(e) => {
             if (!loading) e.currentTarget.style.backgroundColor = "var(--terracotta)";
@@ -131,8 +169,32 @@ export default function PasswordGate() {
             e.currentTarget.style.backgroundColor = "var(--ink)";
           }}
         >
-          {loading ? "..." : "Enter"}
+          {loading ? "..." : isSignUp ? "Create Account" : "Sign In"}
         </button>
+
+        {/* Toggle */}
+        <p className="mt-6" style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
+          {isSignUp ? "Already have an account?" : "First time here?"}{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setIsSignUp(!isSignUp);
+              setError(null);
+            }}
+            className="cursor-pointer"
+            style={{
+              background: "none",
+              border: "none",
+              color: "var(--terracotta)",
+              fontStyle: "italic",
+              fontSize: "0.8rem",
+              textDecoration: "underline",
+              textUnderlineOffset: "2px",
+            }}
+          >
+            {isSignUp ? "Sign in" : "Create an account"}
+          </button>
+        </p>
       </form>
     </div>
   );

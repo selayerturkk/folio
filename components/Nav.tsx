@@ -22,7 +22,7 @@ export default function Nav() {
       }}
     >
       <Logo />
-      <div className="flex gap-6">
+      <div className="flex items-center gap-6">
         {links.map((link) => {
           const isActive = pathname === link.href;
           return (

@@ -1,5 +1,5 @@
-import PasswordGate from "@/components/PasswordGate";
+import { redirect } from "next/navigation";
 
 export default function AuthPage() {
-  return <PasswordGate />;
+  redirect("/library");
 }

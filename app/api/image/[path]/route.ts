@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 export async function GET(
   _request: Request,
@@ -7,6 +7,7 @@ export async function GET(
 ) {
   const { path } = await params;
 
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase.storage
     .from("quote-screenshots")
     .download(path);
